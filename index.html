@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VikiNails Studio — Маникюр и педикюр в Туапсе</title>
+  <meta name="description" content="Студия маникюра и педикюра VikiNails Studio в Туапсе (ул. Фрунзе, 42). Стерильность 100% по СанПиН, онлайн-запись 24/7 через DIKIDI.">
+  <style>
+    :root {
+      --bg: #fdfaf8;
+      --surface: #ffffff;
+      --accent: #c88a84;
+      --accent-dark: #a96b65;
+      --accent-soft: #f6ebe9;
+      --text: #2b2523;
+      --muted: #756965;
+      --border: #ede3df;
+      --shadow: 0 12px 32px rgba(43, 37, 35, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 250, 248, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent-dark); }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent-dark); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(200, 138, 132, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 14px;
+      border-radius: 12px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* Sections */
+    section { padding: 40px 0; }
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    /* Safety / Advantages */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Price List */
+    .price-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .price-item:last-child { border-bottom: none; }
+    .price-info h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .price-info span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .price-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .price-tag {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    /* Portfolio Placeholder */
+    .portfolio-box {
+      background: linear-gradient(135deg, #ffffff 0%, #f9f1ef 100%);
+      border: 1.5px dashed var(--accent);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+    }
+    .portfolio-box h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .portfolio-box p {
+      max-width: 540px;
+      margin: 0 auto 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* FAQ */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    summary {
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    details p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Contacts */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .contact-row {
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+    .contact-row strong {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Mobile Sticky Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      gap: 10px;
+      z-index: 60;
+    }
+    .mobile-bar .btn {
+      flex: 1;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bar { display: none; }
+      body { padding-bottom: 24px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn) { display: none; }
+      .price-item { flex-direction: column; align-items: flex-start; }
+      .price-right { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Viki<span>Nails</span> Studio</a>
+      <nav class="nav-links">
+        <a href="#safety">Стерильность</a>
+        <a href="#prices">Услуги и цены</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+        <a href="https://dikidi.ru/2221811" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Записаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Туапсе • ул. Фрунзе, 42</div>
+      <h1>Аккуратный маникюр и педикюр с заботой о здоровье ногтей</h1>
+      <p>Уютный кабинет в центре Туапсе. Стерильный инструмент по СанПиН, качественные материалы без отслоек и удобная онлайн-запись 24/7.</p>
+      <div class="hero-actions">
+        <a href="https://dikidi.ru/2221811" target="_blank" rel="noopener" class="btn btn-primary">Выбрать окошко онлайн</a>
+        <a href="https://wa.me/79881832804" target="_blank" rel="noopener" class="btn btn-secondary">Написать в WhatsApp</a>
+      </div>
+    </section>
+
+    <section id="safety">
+      <h2 class="section-title">Безопасность и комфорт</h2>
+      <p class="section-sub">Соблюдаем медицинские стандарты обработки на каждом этапе приёма</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">01</div>
+          <h3>Стерилизация 100%</h3>
+          <p>Все фрезы и металлические инструменты проходят дезинфекцию, ПСО и сухожаровой шкаф. Крафт-пакет вскрывается строго при вас.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">02</div>
+          <h3>Одноразовые расходники</h3>
+          <p>Пилки, бафы, апельсиновые палочки, перчатки и салфетки используются индивидуально для каждого клиента и утилизируются после процедуры.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">03</div>
+          <h3>Проверенные материалы</h3>
+          <p>Работаем на гипоаллергенных базах и гелях с ровным бликом и стойкой ноской от 3 до 4 недель без сколов.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices">
+      <h2 class="section-title">Услуги и стоимость</h2>
+      <p class="section-sub">Актуальный прайс-лист. Выберите услугу и забронируйте удобное время в один клик</p>
+      <div class="price-list">
+        <div class="price-item">
+          <div class="price-info">
+            <h4>Комбинированный маникюр без покрытия</h4>
+            <span>Обработка кутикулы и боковых валиков, придание формы, уходовое масло</span>
+          </div>
+          <div class="price-right">
+            <span class="price-tag">800 ₽</span>
+            <a href="https://dikidi.ru/2221811" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Записаться</a>
+          </div>
+        </div>
+        <div class="price-item">
+          <div class="price-info">
+            <h4>Маникюр с покрытием гель-лак</h4>
+            <span>Снятие старого покрытия, комби-маникюр, выравнивание базой, однотонное покрытие</span>
+          </div>
+          <div class="price-right">
+            <span class="price-tag">1 500 ₽</span>
+            <a href="https://dikidi.ru/2221811" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Записаться</a>
+          </div>
+        </div>
+        <div class="price-item">
+          <div class="price-info">
+            <h4>Укрепление ногтей гелем / полигелем</h4>
+            <span>Коррекция архитектуры, укрепление тонких и ломких ногтей + покрытие</span>
+          </div>
+          <div class="price-right">
+            <span class="price-tag">1 800 ₽</span>
+            <a href="https://dikidi.ru/2221811" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Записаться</a>
+          </div>
+        </div>
+        <div class="price-item">
+          <div class="price-info">
+            <h4>Наращивание ногтей</h4>
+            <span>Моделирование длины и формы на верхние/нижние формы + однотонное покрытие</span>
+          </div>
+          <div class="price-right">
+            <span class="price-tag">2 300 ₽</span>
+            <a href="https://dikidi.ru/2221811" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Записаться</a>
+          </div>
+        </div>
+        <div class="price-item">
+          <div class="price-info">
+            <h4>Педикюр (пальчики + покрытие гель-лак)</h4>
+            <span>Аккуратная обработка пальчиков и стоп, стойкое покрытие</span>
+          </div>
+          <div class="price-right">
+            <span class="price-tag">1 700 ₽</span>
+            <a href="https://dikidi.ru/2221811" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Записаться</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="portfolio-box">
+        <div class="badge">Живое портфолио</div>
+        <h3>Галерея работ обновляется</h3>
+        <p>Мы размещаем только реальные фотографии маникюра наших клиентов без ретуши и чужих картинок из интернета. Свежие работы скоро появятся здесь и в профиле DIKIDI.</p>
+        <a href="https://dikidi.ru/2221811" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Посмотреть свободные окошки</a>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="section-title">Частые вопросы</h2>
+      <p class="section-sub">Всё, что важно знать перед визитом</p>
+      <details>
+        <summary>Как узнать свободные даты и время приёма?</summary>
+        <p>Студия работает по сменному графику 1/2 по предварительной записи. Все актуальные свободные окошки на ближайшие недели открыты в системе онлайн-записи DIKIDI.</p>
+      </details>
+      <details>
+        <summary>Нужно ли снимать старое покрытие перед визитом?</summary>
+        <p>Нет, безопасное снятие старого гель-лака фрезой уже предусмотрено в процедуре — просто выберите нужную услугу при записи.</p>
+      </details>
+      <details>
+        <summary>Как отменить или перенести запись?</summary>
+        <p>Если планы изменились, пожалуйста, предупредите не позднее чем за 48 часов до визита в WhatsApp или через личный кабинет DIKIDI, чтобы мы могли предложить это время другому клиенту.</p>
+      </details>
+    </section>
+
+    <section id="contacts">
+      <h2 class="section-title">Контакты и адрес</h2>
+      <p class="section-sub">Ждём вас на маникюр в уютной атмосфере</p>
+      <div class="contact-grid">
+        <div class="card">
+          <div class="contact-row">
+            <strong>Адрес студии</strong>
+            г. Туапсе, ул. Фрунзе, д. 42
+          </div>
+          <div class="contact-row">
+            <strong>График приёма</strong>
+            По предварительной записи (сменный график 1/2, актуальные слоты в DIKIDI)
+          </div>
+          <div class="contact-row">
+            <strong>Телефон / WhatsApp</strong>
+            <a href="tel:+79881832804" style="color: var(--text); text-decoration: none; font-weight: 600;">+7 (988) 183-28-04</a>
+          </div>
+        </div>
+        <div class="card" style="display: flex; flex-direction: column; justify-content: center; gap: 12px;">
+          <h3>Готовы записаться?</h3>
+          <p>Выберите удобную дату и время за 30 секунд без звонков и ожидания ответа.</p>
+          <a href="https://dikidi.ru/2221811" target="_blank" rel="noopener" class="btn btn-primary">Открыть онлайн-запись DIKIDI</a>
+          <a href="https://wa.me/79881832804" target="_blank" rel="noopener" class="btn btn-secondary">Задать вопрос в WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mobile-bar">
+    <a href="https://dikidi.ru/2221811" target="_blank" rel="noopener" class="btn btn-primary">Онлайн-запись</a>
+    <a href="https://wa.me/79881832804" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp</a>
+  </div>
+
+</body>
+</html>
